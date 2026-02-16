@@ -1,0 +1,60 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+<!--
+    <record model="ir.ui.view" id="tptr_pal.list">
+      <field name="name">tptr_pal list</field>
+      <field name="model">tptr_pal.tptr_pal</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+          <field name="value"/>
+          <field name="value2"/>
+        </list>
+      </field>
+    </record>
+-->
+
+    <!-- actions opening views on models -->
+<!--
+    <record model="ir.actions.act_window" id="tptr_pal.action_window">
+      <field name="name">tptr_pal window</field>
+      <field name="res_model">tptr_pal.tptr_pal</field>
+      <field name="view_mode">list,form</field>
+    </record>
+-->
+
+    <!-- server action to the one above -->
+<!--
+    <record model="ir.actions.server" id="tptr_pal.action_server">
+      <field name="name">tptr_pal server</field>
+      <field name="model_id" ref="model_tptr_pal_tptr_pal"/>
+      <field name="state">code</field>
+      <field name="code">
+        action = {
+          "type": "ir.actions.act_window",
+          "view_mode": "list,form",
+          "res_model": model._name,
+        }
+      </field>
+    </record>
+-->
+
+    <!-- Top menu item -->
+<!--
+    <menuitem name="tptr_pal" id="tptr_pal.menu_root"/>
+-->
+    <!-- menu categories -->
+<!--
+    <menuitem name="Menu 1" id="tptr_pal.menu_1" parent="tptr_pal.menu_root"/>
+    <menuitem name="Menu 2" id="tptr_pal.menu_2" parent="tptr_pal.menu_root"/>
+-->
+    <!-- actions -->
+<!--
+    <menuitem name="List" id="tptr_pal.menu_1_list" parent="tptr_pal.menu_1"
+              action="tptr_pal.action_window"/>
+    <menuitem name="Server to list" id="tptr_pal" parent="tptr_pal.menu_2"
+              action="tptr_pal.action_server"/>
+-->
+  </data>
+</odoo>

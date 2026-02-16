@@ -1,0 +1,619 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+<template id="report_tptr_document_template">
+
+<t t-call="web.html_container">
+
+<t t-foreach="docs" t-as="doc">
+
+<div class="page">
+
+<table style="
+width:100%;
+border-collapse:collapse;
+border:2px solid black;
+font-family:Arial;
+font-size:13px;
+table-layout:fixed;
+">
+
+<tr>
+
+<!-- ================= LEFT COLUMN ================= -->
+
+<td style="width:30%;padding:0;border-right:2px solid black;vertical-align:top;">
+
+<table style="width:100%;border-collapse:collapse;table-layout:fixed;">
+
+<!-- FIX PROPORSI KOLOM -->
+<colgroup>
+    <col style="width:40%;"/>
+    <col style="width:25%;"/>
+    <col style="width:35%;"/>
+</colgroup>
+
+<!-- YEAR -->
+<tr style="height:42px;">
+<td colspan="3"
+style="
+border-bottom:2px solid black;
+padding-left:10px;
+padding-top:6px;
+vertical-align:top;
+">
+YEAR : <b><span t-esc="doc.year"/></b>
+</td>
+</tr>
+
+
+<!-- DATE APPROVAL HEADER -->
+<tr style="height:43px;">
+
+<td style="
+border-right:2px solid black;
+border-bottom:2px solid black;
+">
+</td>
+
+<td style="
+border-right:2px solid black;
+border-bottom:2px solid black;
+text-align:center;
+font-size:13px;
+">
+DATE
+</td>
+
+<td style="
+border-bottom:2px solid black;
+text-align:center;
+font-size:13px;
+">
+APPROVAL
+</td>
+
+</tr>
+
+
+<!-- DRAWN BY -->
+<tr style="height:53px;">
+
+<td style="
+border-right:2px solid black;
+border-bottom:2px solid black;
+padding-left:10px;
+vertical-align:middle;
+font-size:13px;
+">
+DRAWN BY
+</td>
+
+<td style="
+border-right:2px solid black;
+border-bottom:2px solid black;
+">
+</td>
+
+<td style="border-bottom:2px solid black;">
+</td>
+
+</tr>
+
+
+<!-- DESIGNED BY -->
+<tr style="height:53px;">
+
+<td style="
+border-right:2px solid black;
+border-bottom:2px solid black;
+padding-left:10px;
+vertical-align:middle;
+font-size:13px;
+">
+DESIGNED BY
+</td>
+
+<td style="
+border-right:2px solid black;
+border-bottom:2px solid black;
+">
+</td>
+
+<td style="border-bottom:2px solid black;">
+</td>
+
+</tr>
+
+
+<!-- CHECKED BY -->
+<tr style="height:52px;">
+
+<td style="
+border-right:2px solid black;
+border-bottom:2px solid black;
+padding-left:10px;
+vertical-align:middle;
+font-size:13px;
+">
+CHECKED BY
+</td>
+
+<td style="
+border-right:2px solid black;
+border-bottom:2px solid black;
+">
+</td>
+
+<td style="border-bottom:2px solid black;">
+</td>
+
+</tr>
+
+
+<!-- APPROVED BY -->
+<tr style="height:52px;">
+
+<td style="
+border-right:2px solid black;
+border-bottom:2px solid black;
+padding-left:10px;
+vertical-align:middle;
+font-size:13px;
+">
+APPROVED BY
+</td>
+
+<td style="
+border-right:2px solid black;
+border-bottom:2px solid black;
+">
+</td>
+
+<td style="border-bottom:2px solid black;">
+</td>
+
+</tr>
+
+
+<!-- RIGHTS -->
+<tr style="height:85px;">
+
+<td colspan="3"
+style="
+border-bottom:2px solid black;
+text-align:center;
+line-height:18px;
+font-size:13px;
+vertical-align:middle;
+">
+
+ALL RIGHTS RESERVED<br/>
+ARE PROPERTY OF PT PAL INDONESIA
+
+</td>
+
+</tr>
+
+
+<!-- SYMBOL -->
+<tr style="height:150px;">
+
+<td colspan="3"
+style="padding:8px;vertical-align:top;">
+
+<div style="margin-bottom:6px;font-size:13px">
+PROJECT SYMBOL
+</div>
+
+<div style="text-align:center;">
+
+<img t-if="doc.project_symbol"
+t-att-src="'data:image/png;base64,%s' % doc.project_symbol.decode()"
+style="max-height:95px;"/>
+
+</div>
+
+</td>
+
+</tr>
+
+
+</table>
+
+</td>
+
+<!-- ================= CENTER COLUMN ================= -->
+
+<td style="width:40%;padding:0;border-right:2px solid black;vertical-align:top;">
+
+<table style="width:100%;border-collapse:collapse;table-layout:fixed;">
+
+<!-- PROJECT NAME -->
+<tr style="height:85px;">
+
+<td style="
+border-bottom:2px solid black;
+padding-left:10px;
+padding-top:6px;
+vertical-align:top;
+">
+
+PROJECT NAME:
+
+<div style="
+text-align:center;
+font-size:22px;
+font-weight:bold;
+margin-top:6px;
+letter-spacing:0.5px;
+">
+
+<span t-esc="doc.project_name"/>
+
+</div>
+
+</td>
+
+</tr>
+
+<!-- DRAWING DOCUMENT -->
+<tr style="height:210px;">
+
+<td style="
+border-bottom:2px solid black;
+padding-left:10px;
+padding-top:6px;
+vertical-align:top;
+">
+
+DRAWING / DOCUMENT NAME:
+
+<div style="
+text-align:center;
+font-size:18px;
+font-weight:bold;
+margin-top:10px;
+line-height:24px;
+">
+
+<span t-esc="doc.drawing_document_name"/>
+
+</div>
+
+</td>
+
+</tr>
+
+<!-- LOGO PAL -->
+<tr style="height:240px;">
+
+<td style="text-align:center;vertical-align:middle;">
+
+<img t-att-src="doc.get_base_url() + '/tptr_pal/static/src/img/pal_logo.png'"
+style="width:350px;height:auto;"/>
+
+</td>
+
+</tr>
+
+</table>
+
+</td>
+
+<!-- ================= RIGHT COLUMN ================= -->
+
+<td style="
+width:30%;
+padding:0;
+vertical-align:top;
+position:relative;
+">
+
+<!-- MAIN RIGHT COLUMN TABLE -->
+<table style="
+width:100%;
+border-collapse:collapse;
+table-layout:fixed;
+">
+
+<!-- PROJECT NO -->
+<tr style="height:85px;">
+<td style="
+border-bottom:2px solid black;
+padding-left:10px;
+padding-top:6px;
+vertical-align:top;
+">
+
+PROJECT NO :
+
+<div style="
+text-align:center;
+font-size:22px;
+font-weight:bold;
+margin-top:6px;
+">
+
+<span t-esc="doc.project_no"/>
+
+</div>
+
+</td>
+</tr>
+
+
+<!-- OWNER -->
+<tr style="height:42px;">
+<td style="border-bottom:2px solid black;padding:0;">
+<table style="width:100%;border-collapse:collapse;table-layout:fixed;">
+<tr>
+
+<td style="width:90px;padding-left:10px;">
+OWNER
+</td>
+
+<td style="width:15px;text-align:center;">
+:
+</td>
+
+<td>
+<span t-esc="doc.owner"/>
+</td>
+
+</tr>
+</table>
+</td>
+</tr>
+
+
+<!-- CLASS -->
+<tr style="height:42px;">
+<td style="border-bottom:2px solid black;padding:0;">
+<table style="width:100%;border-collapse:collapse;table-layout:fixed;">
+<tr>
+
+<td style="width:90px;padding-left:10px;">
+CLASS
+</td>
+
+<td style="width:15px;text-align:center;">
+:
+</td>
+
+<td>
+<span t-esc="doc.class_name"/>
+</td>
+
+</tr>
+</table>
+</td>
+</tr>
+
+
+<!-- DESIGNER -->
+<tr style="height:42px;">
+<td style="border-bottom:2px solid black;padding:0;">
+<table style="width:100%;border-collapse:collapse;table-layout:fixed;">
+<tr>
+
+<td style="width:90px;padding-left:10px;">
+DESIGNER
+</td>
+
+<td style="width:15px;text-align:center;">
+:
+</td>
+
+<td>
+<span t-esc="doc.designer"/>
+</td>
+
+</tr>
+</table>
+</td>
+</tr>
+
+
+<!-- GROUP -->
+<tr style="height:42px;">
+<td style="border-bottom:2px solid black;padding:0;">
+<table style="width:100%;border-collapse:collapse;table-layout:fixed;">
+<tr>
+
+<td style="width:90px;padding-left:10px;">
+GROUP
+</td>
+
+<td style="width:15px;text-align:center;">
+:
+</td>
+
+<td>
+<span t-esc="doc.group"/>
+</td>
+
+</tr>
+</table>
+</td>
+</tr>
+
+
+<!-- SCALE -->
+<tr style="height:42px;">
+<td style="border-bottom:2px solid black;padding:0;">
+<table style="width:100%;border-collapse:collapse;table-layout:fixed;">
+<tr>
+
+<td style="width:90px;padding-left:10px;">
+SCALE
+</td>
+
+<td style="width:15px;text-align:center;">
+:
+</td>
+
+<td>
+<span t-esc="doc.scale"/>
+</td>
+
+</tr>
+</table>
+</td>
+</tr>
+
+
+<!-- SIZE -->
+<tr style="height:42px;">
+<td style="border-bottom:2px solid black;padding:0;">
+<table style="width:100%;border-collapse:collapse;table-layout:fixed;">
+<tr>
+
+<td style="width:90px;padding-left:10px;">
+SIZE
+</td>
+
+<td style="width:15px;text-align:center;">
+:
+</td>
+
+<td>
+<span t-esc="doc.size"/>
+</td>
+
+</tr>
+</table>
+</td>
+</tr>
+
+
+<!-- SHEET -->
+<tr style="height:42px;">
+<td style="border-bottom:2px solid black;padding:0;">
+<table style="width:100%;border-collapse:collapse;table-layout:fixed;">
+<tr>
+
+<td style="width:90px;padding-left:10px;">
+SHEET
+</td>
+
+<td style="width:15px;text-align:center;">
+:
+</td>
+
+<td>
+<span t-esc="doc.sheet"/>
+</td>
+
+</tr>
+</table>
+</td>
+</tr>
+
+
+<!-- DOCUMENT NO -->
+<tr style="height:75px;">
+<td style="
+padding-left:10px;
+padding-top:6px;
+vertical-align:top;
+">
+
+DRW./ DOCUMENT NO :
+
+<div style="
+text-align:center;
+font-size:18px;
+font-weight:bold;
+margin-top:6px;
+">
+
+<span t-esc="doc.document_no"/>
+
+</div>
+
+</td>
+</tr>
+
+</table>
+
+
+<!-- ================= REVISION BLOCK (ANCHOR BOTTOM SAFE) ================= -->
+
+<div style="
+position:absolute;
+bottom:0;
+left:0;
+width:100%;
+">
+
+<table style="
+width:100%;
+border-collapse:collapse;
+table-layout:fixed;
+">
+
+<tr>
+
+<td style="
+width:18%;
+font-weight:bold;
+text-align:center;
+border-right:2px solid black;
+border-top:2px solid black;
+">
+REV.
+</td>
+
+
+<t t-foreach="[0,1,2,3,4,5]" t-as="rev">
+
+<td t-att-style="
+'text-align:center;border-top:2px solid black;' +
+('border-right:2px solid black;' if rev != 5 else '')
+">
+
+<span t-if="doc.revision == rev"
+style="
+display:inline-block;
+width:18px;
+height:18px;
+line-height:18px;
+border:2px solid black;
+border-radius:50%;
+font-weight:bold;
+">
+
+<span t-esc="rev"/>
+
+</span>
+
+<span t-if="doc.revision != rev">
+<span t-esc="rev"/>
+</span>
+
+</td>
+
+</t>
+
+</tr>
+
+</table>
+
+</div>
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</t>
+
+</t>
+
+</template>
+
+</odoo>

@@ -1,0 +1,23 @@
+<odoo>
+
+    <record id="action_report_tptr_document"
+            model="ir.actions.report">
+
+        <field name="name">Print TPTR</field>
+
+        <field name="model">tptr.document</field>
+
+        <field name="report_type">qweb-pdf</field>
+
+        <field name="report_name">tptr_pal.report_tptr_document_template</field>
+
+        <field name="report_file">tptr_pal.report_tptr_document_template</field>
+
+        <field name="binding_model_id"
+               ref="tptr_pal.model_tptr_document"/>
+
+        <field name="binding_type">report</field>
+
+    </record>
+
+</odoo>
